@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>家庭主夫料理衝刺中心</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1e60b8;
+      --primary-dark: #154688;
+      --filter-bg: #fffbeb;
+      --filter-border: #fde68a;
+      --card-green-bg: #f2fbf5;
+      --card-green-border: #86efac;
+      --warn-bg: #fef2f2;
+      --warn-text: #b91c1c;
+      --warn-border: #fecaca;
+      --tag-bg: #eef2ff;
+      --tag-text: #3730a3;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* 頂部 Banner */
+    .hero {
+      background: linear-gradient(135deg, #1e60b8 0%, #2563eb 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 24px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      letter-spacing: 0.5px;
+    }
+
+    .hero p {
+      margin: 8px 0 0;
+      opacity: 0.94;
+      font-size: 0.98rem;
+    }
+
+    .btn-home {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-home:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* 首頁 6 大主題大廳 */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .hub-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px 20px 20px;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--accent, #1e60b8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .hub-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+    }
+
+    .hub-icon {
+      font-size: 2.1rem;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hub-title {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .hub-sub {
+      display: inline-block;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hub-desc {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .hub-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: #fff;
+      background: var(--accent, #1e60b8);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .hub-btn:hover {
+      filter: brightness(0.94);
+    }
+
+    /* 內頁頂部篩選區 */
+    .filter-panel {
+      background: var(--filter-bg);
+      border: 2px solid var(--filter-border);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filter-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .mode-pill {
+      border: 1px solid #d97706;
+      background: #fff;
+      color: #92400e;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-pill.active {
+      background: #d97706;
+      color: #fff;
+    }
+
+    .btn-clear {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #374151;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-clear:hover {
+      background: #f9fafb;
+    }
+
+    .group-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #4b5563;
+      margin: 10px 0 6px;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .chip input {
+      accent-color: #16a34a;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .chip.checked {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    /* 分類切換列 */
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .cat-tab {
+      white-space: nowrap;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: #374151;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* 食譜卡片（重點色塊風格） */
+    .recipe-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .recipe-card {
+      background: var(--card-green-bg);
+      border: 2px solid var(--card-green-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .recipe-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1.5px dashed #86efac;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .recipe-title {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #14532d;
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badge-appliances {
+      background: #15803d;
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge-time {
+      background: #ffffff;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge-missing {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .sec-block {
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 11px;
+    }
+
+    .sec-label {
+      font-weight: 800;
+      color: #166534;
+      margin-bottom: 4px;
+      font-size: 0.96rem;
+    }
+
+    .steps-list {
+      margin: 4px 0 0;
+      padding-left: 20px;
+    }
+
+    .steps-list li {
+      margin-bottom: 5px;
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 18px 16px;
+      }
+      .recipe-card {
+        padding: 16px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 頂部主標題列 -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>🍳 家庭主夫料理衝刺中心</h1>
+          <p id="heroSubtitle">點選料理主題 → 勾選現有鍋具與食材 → 照著比例與火候快速出餐</p>
+        </div>
+        <button id="btnBackHome" class="btn-home hidden" type="button">🏠 回主題大廳</button>
+      </div>
+    </header>
+
+    <!-- 第一層：首頁 6 大主題卡片 -->
+    <section id="homeView" class="hub-grid" aria-label="料理主題大廳"></section>
+
+    <!-- 第二層：內頁勾選篩選器 ＋ 食譜清單 -->
+    <section id="detailView" class="hidden" aria-label="食譜篩選與清單">
+      <div class="filter-panel">
+        <div class="filter-header">
+          <h2 class="filter-title">📌 勾選你手邊「現有鍋具」與「現有食材」：</h2>
+          <div class="filter-controls">
+            <button id="modeLoose" class="mode-pill active" type="button" title="勾選的項目只要符合其一就顯示">符合任一勾選</button>
+            <button id="modeStrict" class="mode-pill" type="button" title="你勾選的食材都能做，或只差 1～2 樣">現有材料可做（含差1~2樣）</button>
+            <button id="btnClearChecks" class="btn-clear" type="button">清除勾選</button>
+          </div>
+        </div>
+
+        <div class="group-label">🛠️ 可用鍋具</div>
+        <div id="applianceChips" class="chip-grid"></div>
+
+        <div class="group-label">🥩 肉品與冷凍主食</div>
+        <div id="meatFrozenChips" class="chip-grid"></div>
+
+        <div class="group-label">🥬 蔬菜、蛋奶與麵點皮類</div>
+        <div id="pantryChips" class="chip-grid"></div>
+
+        <div class="group-label">🧂 粉類與關鍵調味（雞蛋、糖、酵母、水預設常備）</div>
+        <div id="flourSpiceChips" class="chip-grid"></div>
+      </div>
+
+      <div id="categoryTabs" class="cat-bar" aria-label="主題分類切換"></div>
+
+      <div class="result-bar">
+        <span id="resultCount">顯示 0 道食譜</span>
+        <span id="activeFilterSummary">目前未勾選特定條件</span>
+      </div>
+
+      <div id="recipeList" class="recipe-list"></div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 鍋具與食材設定（未來新增鍋具或食材，直接加在這裡即可）
+    // =========================================================================
+    const APPLIANCES = [
+      "飛利浦氣炸鍋",
+      "32L上下火烤箱",
+      "大同電鍋",
+      "飛利浦萬用鍋",
+      "鑄鐵鍋",
+      "平底鍋"
+    ];
+
+    const INGREDIENTS = {
+      meatFrozen: [
+        "無骨雞腿",
+        "雞胸肉",
+        "松阪豬",
+        "梅花豬",
+        "豬肉火鍋片",
+        "嫩煎里肌牛排",
+        "牛肋條",
+        "香腸",
+        "紅龍雞塊",
+        "漢堡排",
+        "水餃",
+        "薯條",
+        "牛肉捲"
+      ],
+      pantry: [
+        "高麗菜",
+        "空心菜",
+        "地瓜葉",
+        "A菜",
+        "洋蔥",
+        "蔥",
+        "起司片",
+        "玉米罐頭",
+        "保久乳",
+        "蛋餅皮",
+        "抓餅皮",
+        "冷凍大蛋塔皮"
+      ],
+      flourSpice: [
+        "紐澳良醃漬料",
+        "水手牌鬆餅粉",
+        "高筋麵粉",
+        "中筋麵粉",
+        "低筋麵粉",
+        "海鹽",
+        "酪梨油",
+        "EVOO"
+      ]
+    };
+
+    // =========================================================================
+    // 2. 六大料理主題設定
+    // =========================================================================
+    const CATEGORIES = [
+      {
+        id: "airfryer-oven",
+        icon: "🍗",
+        title: "氣炸＆烤箱懶人主菜",
+        sub: "氣炸鍋・32L烤箱",
+        accent: "#dc2626",
+        desc: "雞腿、雞胸、松阪豬、雞塊薯條與紐澳良系列，免顧火就能逼出脆皮與肉汁。"
+      },
+      {
+        id: "pot-steamer",
+        icon: "🍲",
+        title: "萬用鍋＆電鍋一鍋到底",
+        sub: "飛利浦萬用鍋・大同電鍋",
+        accent: "#d97706",
+        desc: "牛肋條燉煮、梅花豬蒸肉與青菜快蒸，交給壓力鍋與電鍋省時省力。"
+      },
+      {
+        id: "pan-sear",
+        icon: "🍳",
+        title: "平底鍋 15 分鐘快炒＆煎物",
+        sub: "平底鍋",
+        accent: "#16a34a",
+        desc: "嫩煎牛排、火鍋肉片炒菜、香腸與漢堡排，適合平日晚餐快速上桌。"
+      },
+      {
+        id: "brunch-frozen",
+        icon: "🥞",
+        title: "早午餐＆冷凍神救援",
+        sub: "抓餅・蛋餅・水餃・鬆餅",
+        accent: "#2563eb",
+        desc: "抓餅蛋餅、冰花煎餃、鬆餅粉與冷凍庫存快速變身，早餐與宵夜都搞定。"
+      },
+      {
+        id: "baking-dessert",
+        icon: "🥖",
+        title: "鑄鐵鍋＆烤箱烘焙點心",
+        sub: "鑄鐵鍋・32L上下火烤箱",
+        accent: "#7c3aed",
+        desc: "鑄鐵鍋免揉歐式麵包與冷凍大蛋塔皮葡式蛋塔，家裡就是烘焙坊。"
+      },
+      {
+        id: "formulas",
+        icon: "🧂",
+        title: "備料比例＆萬用公式庫",
+        sub: "調味比例・麵粉與蛋塔液",
+        accent: "#0d9488",
+        desc: "把紐澳良醃肉比例、蛋塔液與麵粉水量公式集中放好，備料不再憑感覺。"
+      }
+    ];
+
+    // =========================================================================
+    // 3. 食譜資料庫（每道包含：動作、食材比例、時間與火候、注意事項）
+    // =========================================================================
+    const RECIPES = [
+      {
+        id: "new-orleans-thigh",
+        category: "airfryer-oven",
+        title: "🍗 紐澳良脆皮無骨雞腿排",
+        appliances: ["飛利浦氣炸鍋", "32L上下火烤箱"],
+        time: "約 18 分鐘",
+        ingredients: ["無骨雞腿", "紐澳良醃漬料", "酪梨油", "洋蔥"],
+        ratio: "無骨雞腿排 2 片（約 400g）＋ 紐澳良醃漬料 15g（約肉重 3.5%～4%）＋ 酪梨油 5ml（1 小匙）＋ 洋蔥 1/2 顆切絲鋪底",
+        steps: [
+          "雞腿排肉面劃 2 刀斷筋，均勻抹上紐澳良醃漬料與酪梨油，冷藏醃 30 分鐘以上（若已冷凍分裝，先冷藏退冰並擦乾表面水分）。",
+          "氣炸鍋內鍋鋪上洋蔥絲，雞腿排「皮朝下」放入，設定 180°C 氣炸 10 分鐘。",
+          "翻面改「皮朝上」，拉高至 200°C 再氣炸 6～8 分鐘，將雞皮逼出油脂並烤至金黃酥脆，取出靜置 2 分鐘再切。"
+        ],
+        timing: "氣炸：180°C（10 分）→ 200°C（6～8 分）｜ 若用 32L 烤箱：上下火 210°C 烤 22～25 分鐘",
+        warning: "紐澳良醃漬料含有糖分與紅椒粉，最後拉高溫度時務必留意上色程度，過高溫或過久容易焦黑；雞腿本身會出油，炸籃無需再倒太多油。"
+      },
+      {
+        id: "new-orleans-chicken-breast",
+        category: "airfryer-oven",
+        title: "🍗 紐澳良嫩烤雞胸條（不乾柴版）",
+        appliances: ["飛利浦氣炸鍋", "32L上下火烤箱"],
+        time: "約 14 分鐘",
+        ingredients: ["雞胸肉", "紐澳良醃漬料", "酪梨油", "EVOO"],
+        ratio: "雞胸肉 300g（切約 1.5～2cm 粗條）＋ 紐澳良醃漬料 10g ＋ 水 15ml（增加保水度）＋ 酪梨油或 EVOO 10ml",
+        steps: [
+          "雞胸肉逆紋切成粗條，先加 15ml 水抓勻讓肉纖維吸水，再拌入紐澳良醃漬料與油，醃 20～30 分鐘。",
+          "氣炸鍋鋪烘焙紙或直接放入炸籃，平鋪不要重疊。",
+          "設定 180°C 氣炸 8～10 分鐘，中途翻面一次，熟透即可出鍋（避免過度加熱讓雞胸變柴）。"
+        ],
+        timing: "氣炸：180°C（8～10 分，第 5 分鐘翻面）｜ 32L 烤箱：上下火 195°C 烤 12～15 分鐘",
+        warning: "雞胸脂肪少，切勿用 200°C 以上久烤；出鍋後若中心仍有微粉紅可關火餘溫悶 1 分鐘，口感會比硬烤更嫩。"
+      },
+      {
+        id: "crispy-matsusaka-pork",
+        category: "airfryer-oven",
+        title: "🐷 脆皮烤松阪豬（海鹽／紐澳良雙味）",
+        appliances: ["飛利浦氣炸鍋", "32L上下火烤箱"],
+        time: "約 16 分鐘",
+        ingredients: ["松阪豬", "海鹽", "紐澳良醃漬料", "酪梨油"],
+        ratio: "松阪豬 1 塊（約 300g）＋ 海鹽 3g（約肉重 1%）或紐澳良醃漬料 10g ＋ 酪梨油 5ml",
+        steps: [
+          "松阪豬用廚房紙巾擦乾，抹上少許油與海鹽（或紐澳良醃漬料），靜置 15 分鐘。",
+          "放入氣炸鍋以 180°C 烤 10 分鐘讓油脂釋出。",
+          "翻面後調至 200°C 烤 4～6 分鐘至表面微焦脆，取出斜切薄片。"
+        ],
+        timing: "氣炸：180°C（10 分）→ 200°C（4～6 分）｜ 32L 烤箱：上下火 200°C 烤 18～20 分鐘",
+        warning: "松阪豬一定要「逆紋斜切」才能吃到脆彈口感；烤完若底部油脂多，可先倒出再拿來炒青菜，非常香。"
+      },
+      {
+        id: "frozen-combo-airfryer",
+        category: "airfryer-oven",
+        title: "🍟 紅龍雞塊＋薯條免顧火雙拼",
+        appliances: ["飛利浦氣炸鍋", "32L上下火烤箱"],
+        time: "約 15 分鐘",
+        ingredients: ["紅龍雞塊", "薯條"],
+        ratio: "紅龍雞塊 6～8 塊 ＋ 冷凍薯條 150～200g（依家人食量調整）",
+        steps: [
+          "冷凍薯條與紅龍雞塊皆無需提前退冰，直接放入氣炸鍋（若量多可分兩層或用 32L 烤箱平鋪）。",
+          "設定 185°C 氣炸 10 分鐘，拉出炸籃大力晃動翻面。",
+          "再以 200°C 氣炸 3～5 分鐘至表面金黃酥脆即可。"
+        ],
+        timing: "氣炸：185°C（10 分）→ 200°C（3～5 分）｜ 32L 烤箱：上下火 200°C 烤 15～18 分鐘",
+        warning: "薯條若堆疊太厚，中間容易軟塌；中途一定要晃動翻面，受熱才會均勻。"
+      },
+      {
+        id: "pressure-beef-ribs",
+        category: "pot-steamer",
+        title: "🍲 萬用鍋番茄洋蔥燉牛肋條",
+        appliances: ["飛利浦萬用鍋"],
+        time: "約 45 分鐘（含升壓與洩壓）",
+        ingredients: ["牛肋條", "洋蔥", "海鹽", "酪梨油"],
+        ratio: "牛肋條 600g（切 3～4cm 塊）＋ 洋蔥 1.5 顆切絲 ＋ 番茄切塊或番茄糊適量 ＋ 水 150～200ml ＋ 海鹽 4～5g（起鍋前調整）",
+        steps: [
+          "牛肋條切塊後，冷水下鍋汆燙去浮末，撈出用溫水沖淨備用。",
+          "啟動萬用鍋「烤肉／煎炒」模式，放少許酪梨油先炒香洋蔥絲至微軟甜，再放入牛肋條略炒。",
+          "加入水（蓋過食材一半即可，加壓過程會出水）與番茄，蓋鍋設定「肉類／牛羊肉」高壓燉煮約 20～25 分鐘，自然洩壓後加海鹽調味。"
+        ],
+        timing: "高壓燉煮 20～25 分鐘 ＋ 自然洩壓約 12～15 分鐘",
+        warning: "牛肋條加壓時會釋出不少肉汁與水氣，水量不要加太多，以免開蓋後湯汁太稀；鹽巴建議最後再放，肉質較不容易縮緊。"
+      },
+      {
+        id: "steamed-pork-shoulder",
+        category: "pot-steamer",
+        title: "🐷 蒜蔥洋蔥蒸梅花豬肉片",
+        appliances: ["飛利浦萬用鍋", "大同電鍋"],
+        time: "約 20 分鐘",
+        ingredients: ["梅花豬", "洋蔥", "蔥", "海鹽", "EVOO"],
+        ratio: "梅花豬肉片 300g ＋ 洋蔥 1/2 顆切絲鋪底 ＋ 蔥花適量 ＋ 海鹽 3g ＋ EVOO 1 大匙",
+        steps: [
+          "耐熱深盤底部鋪上洋蔥絲，再將梅花豬肉片一片片鋪開（不要死命壓成一團，才容易熟透）。",
+          "撒上海鹽、蔥花與 EVOO，盤面可蓋一層耐熱保鮮膜或盤子防滴水。",
+          "大同電鍋外鍋放 1 杯水蒸至跳起；若用飛利浦萬用鍋，內鍋放半杯水架蒸架，設定「蒸煮」約 8～10 分鐘。"
+        ],
+        timing: "大同電鍋：外鍋 1 杯水（約 15～18 分）｜ 飛利浦萬用鍋：蒸煮 8～10 分鐘",
+        warning: "肉片鋪開分散受熱會比疊成一整坨更快熟，蒸好後盤底的肉汁淋在飯上或拌麵非常鮮美。"
+      },
+      {
+        id: "rice-cooker-greens",
+        category: "pot-steamer",
+        title: "🥬 電鍋無水快蒸空心菜／地瓜葉／A菜",
+        appliances: ["大同電鍋"],
+        time: "約 8 分鐘",
+        ingredients: ["空心菜", "地瓜葉", "A菜", "蔥", "海鹽", "酪梨油"],
+        ratio: "葉菜類 1 把（約 250～300g，洗淨瀝乾）＋ 蔥花或蒜末適量 ＋ 海鹽 2～2.5g ＋ 酪梨油 1 大匙",
+        steps: [
+          "青菜洗淨並把多餘水分甩乾，切段放入耐熱碗或盤中。",
+          "淋上酪梨油、撒上海鹽與蔥花，稍微拌一下讓菜葉沾到油。",
+          "大同電鍋外鍋放 0.3～0.4 杯水（約 50～70ml），蓋鍋蒸約 6～8 分鐘，看到菜葉轉翠綠即可夾起（不等跳起也可，避免過黃）。"
+        ],
+        timing: "外鍋 0.3～0.4 杯水（約 6～8 分鐘）",
+        warning: "葉菜類最怕蒸太久變黃軟爛，水量少一點、時間短一點，出鍋後立刻拌勻就能保持翠綠口感。"
+      },
+      {
+        id: "pan-seared-steak",
+        category: "pan-sear",
+        title: "🥩 梅納反應嫩煎里肌牛排",
+        appliances: ["平底鍋"],
+        time: "約 12 分鐘（含靜置）",
+        ingredients: ["嫩煎里肌牛排", "海鹽", "酪梨油"],
+        ratio: "里肌牛排 1～2 片（厚約 1.5～2cm）＋ 酪梨油 1 大匙 ＋ 海鹽 依口味撒上",
+        steps: [
+          "牛排提前 20～30 分鐘離開冷藏回溫，並用廚房紙巾把表面血水擦乾。",
+          "平底鍋開中高火熱鍋，倒入酪梨油至微微冒煙，放入牛排先煎 60～90 秒不要亂動，讓底部產生焦香梅納反應。",
+          "翻面再煎 60～90 秒（依厚度與熟度調整），夾出放盤上靜置 3～4 分鐘鎖住肉汁，最後撒上海鹽即可。"
+        ],
+        timing: "熱鍋 2 分 → 每面各 1～1.5 分 → 靜置 3～4 分",
+        warning: "牛排表面沒擦乾會變成「水煮」而不是「煎焦香」；煎完一定要靜置再切，肉汁才不會流得滿砧板都是。"
+      },
+      {
+        id: "pork-slices-cabbage",
+        category: "pan-sear",
+        title: "🥬 洋蔥豬肉火鍋片炒高麗菜",
+        appliances: ["平底鍋"],
+        time: "約 12 分鐘",
+        ingredients: ["豬肉火鍋片", "高麗菜", "洋蔥", "蔥", "海鹽", "酪梨油"],
+        ratio: "豬肉火鍋片 200g ＋ 高麗菜 1/4 顆（約 250g 切塊）＋ 洋蔥 1/2 顆切絲 ＋ 蔥段少許 ＋ 海鹽 3g ＋ 酪梨油 1 大匙",
+        steps: [
+          "平底鍋放酪梨油加熱，先下洋蔥絲炒出香氣與甜味。",
+          "放入豬肉火鍋片撥散炒至變色約 8 分熟，先撥到鍋邊或盛出備用。",
+          "下高麗菜塊翻炒，若鍋底偏乾可加 2 大匙水蓋鍋悶 1～2 分鐘，最後將肉片與蔥段回鍋拌勻、加海鹽調味起鍋。"
+        ],
+        timing: "大火快炒約 10～12 分鐘",
+        warning: "火鍋肉片薄且容易熟，先炒到變色再與高麗菜合體，才不會在鍋裡反覆加熱變老。"
+      },
+      {
+        id: "burger-sausage-pan",
+        category: "pan-sear",
+        title: "🍔 香煎漢堡排＋切片香腸雙拼",
+        appliances: ["平底鍋"],
+        time: "約 14 分鐘",
+        ingredients: ["漢堡排", "香腸", "酪梨油"],
+        ratio: "漢堡排 2 片 ＋ 香腸 2 條（斜切片或整條煎）＋ 酪梨油 1 小匙",
+        steps: [
+          "漢堡排先退冰至微軟，香腸切斜片或整條備用。",
+          "平底鍋抹少許酪梨油，轉中小火放入漢堡排與香腸。",
+          "香腸煎至表面微焦出油；漢堡排每面煎約 4～5 分鐘至中心全熟且按壓有彈性即可。"
+        ],
+        timing: "中小火慢煎約 12～14 分鐘",
+        warning: "漢堡排厚度較厚，火候一定要用「中小火」，大火容易外面焦黑、裡面還冷冰冰。"
+      },
+      {
+        id: "corn-cheese-scallion-pancake",
+        category: "brunch-frozen",
+        title: "🧀 玉米起司蔥抓餅／蛋餅",
+        appliances: ["平底鍋"],
+        time: "約 8 分鐘",
+        ingredients: ["抓餅皮", "蛋餅皮", "玉米罐頭", "起司片", "蔥"],
+        ratio: "抓餅皮 1 片（或蛋餅皮 1～2 張）＋ 雞蛋 1 顆 ＋ 玉米粒 2 大匙（瀝乾水分）＋ 起司片 1 片 ＋ 蔥花適量",
+        steps: [
+          "雞蛋打散加入蔥花與瀝乾的玉米粒；平底鍋少許油，先放抓餅皮（免退冰）中小火煎至兩面微酥。",
+          "將蛋液淋在餅皮上（或另起一鍋煎蛋皮後疊上），趁蛋液未全熟放上起司片。",
+          "用鍋鏟把餅皮對折或捲起，再煎 30 秒讓起司微融化即可起鍋。"
+        ],
+        timing: "中小火約 6～8 分鐘",
+        warning: "玉米罐頭水分一定要瀝乾，不然蛋液與餅皮會出水變軟，影響酥脆度。"
+      },
+      {
+        id: "crispy-skirt-dumplings",
+        category: "brunch-frozen",
+        title: "🥟 冰花煎餃（中筋麵粉水比例）",
+        appliances: ["平底鍋"],
+        time: "約 12 分鐘",
+        ingredients: ["水餃", "中筋麵粉", "酪梨油"],
+        ratio: "冷凍水餃 12～15 顆 ＋ 麵粉水：中筋麵粉 10g ＋ 水 120ml ＋ 酪梨油 1 大匙（比例約 粉:水:油 = 1 : 12 : 1）",
+        steps: [
+          "中筋麵粉與水拌勻成無顆粒麵粉水備用；平底鍋放酪梨油熱鍋。",
+          "冷凍水餃整齊排入鍋中，先煎約 1 分鐘讓底部略定型。",
+          "倒入麵粉水（約淹到水餃 1/3 高度），立刻蓋上鍋蓋中火燜煮約 7～8 分鐘至水分收乾、底部出現金黃冰花即可倒扣盛盤。"
+        ],
+        timing: "蓋鍋燜煮 7～8 分鐘 ＋ 收乾冰花約 2～3 分鐘",
+        warning: "倒入麵粉水時油花會濺起，請稍微退一步並迅速蓋上鍋蓋；最後收乾水分時轉中小火盯著看，避免冰花燒焦。"
+      },
+      {
+        id: "milk-pancake",
+        category: "brunch-frozen",
+        title: "🥞 保久乳香濃鬆餅",
+        appliances: ["平底鍋"],
+        time: "約 12 分鐘",
+        ingredients: ["水手牌鬆餅粉", "保久乳", "酪梨油"],
+        ratio: "水手牌鬆餅粉 150g ＋ 保久乳 約 110～120ml（可再加 1 顆蛋讓口感更豐富）＋ 鍋用酪梨油少許",
+        steps: [
+          "鬆餅粉與保久乳倒入碗中，用打蛋器或湯匙拌勻成滑順麵糊（保留一點小顆粒沒關係，不要過度攪拌出筋）。",
+          "平底鍋用小火熱鍋，刷上極薄一層酪梨油。",
+          "舀入一匙麵糊呈圓形，等表面開始冒小泡泡、邊緣微凝固（約 1.5～2 分鐘）再翻面，續煎約 1 分鐘至兩面金黃。"
+        ],
+        timing: "小火慢煎，每面約 1～2 分鐘",
+        warning: "鬆餅一定要用「小火」，火太大會外焦內糊；翻面時機看表面氣泡冒出最準。"
+      },
+      {
+        id: "cast-iron-rustic-bread",
+        category: "baking-dessert",
+        title: "🥖 免揉鑄鐵鍋歐式鄉村麵包",
+        appliances: ["鑄鐵鍋", "32L上下火烤箱"],
+        time: "發酵約 2～4 小時 ＋ 烘烤 35 分鐘",
+        ingredients: ["高筋麵粉", "海鹽", "EVOO"],
+        ratio: "高筋麵粉 300g ＋ 水 210g（含水率 70%）＋ 海鹽 5g ＋ 速發乾酵母 2.5g ＋ EVOO 10g",
+        steps: [
+          "高筋麵粉、海鹽、乾酵母與水、EVOO 拌成看不到乾粉的麵團（免揉，蓋保鮮膜室溫發酵 1.5～2 小時至約 2 倍大，或冷藏低溫發酵一晚）。",
+          "麵團簡單整圓後放在烘焙紙上，進行二次發酵約 30～40 分鐘；同時將鑄鐵鍋連鍋蓋放入 32L 烤箱，上下火 230°C 預熱 25 分鐘。",
+          "小心取出預熱好的鑄鐵鍋，連同烘焙紙把麵團放進去，蓋上鍋蓋烤 25 分鐘；開蓋後降溫至 210°C 再烤 8～10 分鐘上色即可。"
+        ],
+        timing: "預熱 230°C（25 分）→ 蓋蓋 230°C（25 分）→ 開蓋 210°C（8～10 分）",
+        warning: "鑄鐵鍋在 230°C 烤箱內非常燙，開蓋與拿取務必戴厚手套；利用烘焙紙提放麵團最安全。"
+      },
+      {
+        id: "egg-tart-westgold",
+        category: "baking-dessert",
+        title: "🥧 零失敗葡式大蛋塔（保久乳版）",
+        appliances: ["32L上下火烤箱", "飛利浦氣炸鍋"],
+        time: "約 25 分鐘",
+        ingredients: ["冷凍大蛋塔皮", "保久乳"],
+        ratio: "冷凍大蛋塔皮 6 個 ＋ 蛋塔液：保久乳 160g ＋ 雞蛋 2 顆 ＋ 細砂糖 35～40g（若想更奶香可替換部分液體為鮮奶油或煉乳）",
+        steps: [
+          "32L 烤箱上下火預熱至 210°C；冷凍大蛋塔皮先排入烤盤室溫退冰約 5～8 分鐘。",
+          "蛋、糖與保久乳輕輕拌勻（不要打發以免產生太多氣泡），過篩一次讓蛋塔液更細緻。",
+          "將蛋塔液倒入塔皮約 8 分滿，送入烤箱上下火 210°C 烤約 18～22 分鐘，至表面出現焦糖斑點、中心微晃即可。"
+        ],
+        timing: "32L 烤箱：上下火 210°C（18～22 分）｜ 氣炸鍋：180°C（12～15 分，留意表面焦化）",
+        warning: "塔皮底部若剛從冷凍拿出來太硬，稍微退冰再倒液體；糖量可依喜好在 30～45g 間微調，烤到表面微焦糖色最香。"
+      },
+      {
+        id: "formula-marinade-base",
+        category: "formulas",
+        title: "⚖️ 紐澳良醃漬料黃金比例公式",
+        appliances: ["飛利浦氣炸鍋", "32L上下火烤箱", "平底鍋"],
+        time: "醃漬 20～30 分鐘",
+        ingredients: ["紐澳良醃漬料", "無骨雞腿", "雞胸肉", "松阪豬", "酪梨油", "EVOO"],
+        ratio: "調味粉重量 ＝ 食材重量 × 3%～4%（例如 500g 肉用 15～20g 粉）＋ 油脂約食材重量 1.5%～2%（雞胸可多加 5% 水保濕）",
+        steps: [
+          "先秤出肉或蔬菜的重量（g），用電子秤抓出約 3.5% 的紐澳良醃漬料。",
+          "先抹一層薄油或少許水，再均勻撒粉抓勻，讓香料貼合食材表面。",
+          "放冰箱冷藏至少 20～30 分鐘入味；若一次醃整包肉要冷凍分裝，建議依「一餐份量」分袋再放冷凍。"
+        ],
+        timing: "冷藏入味 20～30 分鐘（或冷凍分裝備用）",
+        warning: "1 公斤營業用包裝風味濃郁且含鹽與辛香料，初期建議從 3% 開始試味道，喜歡重口味再加到 4%。"
+      },
+      {
+        id: "formula-flour-ratio",
+        category: "formulas",
+        title: "🌾 麵粉類與蛋塔液常用比例速查",
+        appliances: ["鑄鐵鍋", "32L上下火烤箱", "平底鍋"],
+        time: "備料速查",
+        ingredients: ["高筋麵粉", "中筋麵粉", "低筋麵粉", "水手牌鬆餅粉", "保久乳", "冷凍大蛋塔皮"],
+        ratio: "① 冰花水：中筋麵粉 1 : 水 12 : 油 1　② 歐式麵包：高筋麵粉 100% : 水 70% : 鹽 1.7% : 酵母 0.8%　③ 蛋塔液：蛋 2 顆 : 保久乳 160g : 糖 35g",
+        steps: [
+          "做冰花煎餃前，先用 10g 中筋麵粉＋120ml 水調勻，搖晃均勻後再倒入鍋中。",
+          "做免揉麵包時，先將乾料混勻再倒入水分，拌成無乾粉團狀即可進入發酵。",
+          "做蛋塔液時，糖先與蛋液拌勻融化，最後加入保久乳並過篩，烤出來的布丁口感會更滑嫩。"
+        ],
+        timing: "備料約 5 分鐘",
+        warning: "不同品牌麵粉吸水率略有差異，揉麵或調麵糊時建議保留約 10～15ml 水分視情況微調。"
+      }
+    ];
+
+    // =========================================================================
+    // 4. 狀態與 DOM 元素
+    // =========================================================================
+    const state = {
+      view: "home", // "home" | "detail"
+      activeCategory: "all", // "all" or category id
+      selectedAppliances: new Set(),
+      selectedIngredients: new Set(),
+      matchMode: "loose" // "loose" | "strict"
+    };
+
+    const homeView = document.getElementById("homeView");
+    const detailView = document.getElementById("detailView");
+    const btnBackHome = document.getElementById("btnBackHome");
+    const heroSubtitle = document.getElementById("heroSubtitle");
+    const applianceChips = document.getElementById("applianceChips");
+    const meatFrozenChips = document.getElementById("meatFrozenChips");
+    const pantryChips = document.getElementById("pantryChips");
+    const flourSpiceChips = document.getElementById("flourSpiceChips");
+    const categoryTabs = document.getElementById("categoryTabs");
+    const recipeList = document.getElementById("recipeList");
+    const resultCount = document.getElementById("resultCount");
+    const activeFilterSummary = document.getElementById("activeFilterSummary");
+    const modeLoose = document.getElementById("modeLoose");
+    const modeStrict = document.getElementById("modeStrict");
+    const btnClearChecks = document.getElementById("btnClearChecks");
+
+    // =========================================================================
+    // 5. 渲染函式
+    // =========================================================================
+    function renderHome() {
+      homeView.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const count = RECIPES.filter((r) => r.category === cat.id).length;
+        const card = document.createElement("article");
+        card.className = "hub-card";
+        card.style.setProperty("--accent", cat.accent);
+        card.innerHTML = `
+          <div>
+            <div class="hub-icon">${cat.icon}</div>
+            <h2 class="hub-title">${cat.title}</h2>
+            <span class="hub-sub">${cat.sub}（${count} 道）</span>
+            <p class="hub-desc">${cat.desc}</p>
+          </div>
+          <button class="hub-btn" type="button" data-cat="${cat.id}">進入料理庫 ➡️</button>
+        `;
+        card.querySelector(".hub-btn").addEventListener("click", () => {
+          openCategory(cat.id);
+        });
+        homeView.appendChild(card);
+      });
+    }
+
+    function createChip(label, setRef, groupName) {
+      const chip = document.createElement("label");
+      chip.className = "chip" + (setRef.has(label) ? " checked" : "");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = setRef.has(label);
+      input.setAttribute("aria-label", `${groupName}：${label}`);
+
+      input.addEventListener("change", () => {
+        if (input.checked) {
+          setRef.add(label);
+          chip.classList.add("checked");
+        } else {
+          setRef.delete(label);
+          chip.classList.remove("checked");
+        }
+        renderRecipes();
+      });
+
+      chip.appendChild(input);
+      chip.appendChild(document.createTextNode(label));
+      return chip;
+    }
+
+    function renderFilterChips() {
+      applianceChips.innerHTML = "";
+      APPLIANCES.forEach((app) => {
+        applianceChips.appendChild(createChip(app, state.selectedAppliances, "鍋具"));
+      });
+
+      meatFrozenChips.innerHTML = "";
+      INGREDIENTS.meatFrozen.forEach((item) => {
+        meatFrozenChips.appendChild(createChip(item, state.selectedIngredients, "食材"));
+      });
+
+      pantryChips.innerHTML = "";
+      INGREDIENTS.pantry.forEach((item) => {
+        pantryChips.appendChild(createChip(item, state.selectedIngredients, "食材"));
+      });
+
+      flourSpiceChips.innerHTML = "";
+      INGREDIENTS.flourSpice.forEach((item) => {
+        flourSpiceChips.appendChild(createChip(item, state.selectedIngredients, "食材"));
+      });
+    }
+
+    function renderCategoryTabs() {
+      categoryTabs.innerHTML = "";
+      const allTab = document.createElement("button");
+      allTab.type = "button";
+      allTab.className = "cat-tab" + (state.activeCategory === "all" ? " active" : "");
+      allTab.textContent = `全部食譜（${RECIPES.length}）`;
+      allTab.addEventListener("click", () => {
+        state.activeCategory = "all";
+        renderCategoryTabs();
+        renderRecipes();
+      });
+      categoryTabs.appendChild(allTab);
+
+      CATEGORIES.forEach((cat) => {
+        const cnt = RECIPES.filter((r) => r.category === cat.id).length;
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "cat-tab" + (state.activeCategory === cat.id ? " active" : "");
+        tab.textContent = `${cat.icon} ${cat.title}（${cnt}）`;
+        tab.addEventListener("click", () => {
+          state.activeCategory = cat.id;
+          renderCategoryTabs();
+          renderRecipes();
+        });
+        categoryTabs.appendChild(tab);
+      });
+    }
+
+    function evaluateRecipe(recipe) {
+      const hasAppFilter = state.selectedAppliances.size > 0;
+      const hasIngFilter = state.selectedIngredients.size > 0;
+
+      const matchedApps = recipe.appliances.filter((a) => state.selectedAppliances.has(a));
+      const matchedIngs = recipe.ingredients.filter((i) => state.selectedIngredients.has(i));
+      const missingIngs = recipe.ingredients.filter((i) => !state.selectedIngredients.has(i));
+
+      if (!hasAppFilter && !hasIngFilter) {
+        return { show: true, missingIngs: [] };
+      }
+
+      if (state.matchMode === "loose") {
+        const appOk = !hasAppFilter || matchedApps.length > 0;
+        const ingOk = !hasIngFilter || matchedIngs.length > 0;
+        if (hasAppFilter && hasIngFilter) {
+          return { show: matchedApps.length > 0 || matchedIngs.length > 0, missingIngs };
+        }
+        return { show: appOk && ingOk, missingIngs };
+      } else {
+        const appOk = !hasAppFilter || matchedApps.length > 0;
+        if (!appOk) return { show: false, missingIngs };
+        if (!hasIngFilter) return { show: true, missingIngs: [] };
+        const ingOk = matchedIngs.length > 0 && missingIngs.length <= 2;
+        return { show: ingOk, missingIngs };
+      }
+    }
+
+    function renderRecipes() {
+      const filtered = RECIPES
+        .filter((r) => state.activeCategory === "all" || r.category === state.activeCategory)
+        .map((r) => ({ recipe: r, evalRes: evaluateRecipe(r) }))
+        .filter((item) => item.evalRes.show);
+
+      recipeList.innerHTML = "";
+      resultCount.textContent = `顯示 ${filtered.length} 道食譜`;
+
+      const summaryParts = [];
+      if (state.selectedAppliances.size > 0) {
+        summaryParts.push(`鍋具：${Array.from(state.selectedAppliances).join("、")}`);
+      }
+      if (state.selectedIngredients.size > 0) {
+        summaryParts.push(`食材：${Array.from(state.selectedIngredients).join("、")}`);
+      }
+      activeFilterSummary.textContent =
+        summaryParts.length > 0 ? `已勾選 ${summaryParts.join(" ｜ ")}` : "目前未勾選特定條件";
+
+      if (filtered.length === 0) {
+        recipeList.innerHTML = `
+          <div class="empty-state">
+            <h3>目前沒有完全符合這個組合的食譜</h3>
+            <p>可以試著切換到「全部食譜」、改選「符合任一勾選」，或取消部分勾選條件。</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(({ recipe, evalRes }) => {
+        const card = document.createElement("article");
+        card.className = "recipe-card";
+
+        const stepsHtml = recipe.steps.map((s) => `<li>${s}</li>`).join("");
+        const missingBadge =
+          state.selectedIngredients.size > 0 && evalRes.missingIngs.length > 0
+            ? `<span class="badge-missing">缺：${evalRes.missingIngs.join("、")}</span>`
+            : "";
+
+        card.innerHTML = `
+          <div class="recipe-head">
+            <h3 class="recipe-title">${recipe.title}</h3>
+            <div class="badges">
+              <span class="badge-appliances">${recipe.appliances.join(" / ")}</span>
+              <span class="badge-time">⏱️ ${recipe.time}</span>
+              ${missingBadge}
+            </div>
+          </div>
+
+          <div class="sec-block">
+            <div class="sec-label">⚖️ 食材與比例</div>
+            <div>${recipe.ratio}</div>
+          </div>
+
+          <div class="sec-block">
+            <div class="sec-label">🔪 動作步驟</div>
+            <ol class="steps-list">${stepsHtml}</ol>
+          </div>
+
+          <div class="sec-block">
+            <div class="sec-label">🔥 時間與火候</div>
+            <div>${recipe.timing}</div>
+          </div>
+
+          <div class="warn-box">
+            ⚠️ 注意事項：${recipe.warning}
+          </div>
+        `;
+        recipeList.appendChild(card);
+      });
+    }
+
+    function openCategory(catId) {
+      state.view = "detail";
+      state.activeCategory = catId;
+      homeView.classList.add("hidden");
+      detailView.classList.remove("hidden");
+      btnBackHome.classList.remove("hidden");
+
+      const catObj = CATEGORIES.find((c) => c.id === catId);
+      heroSubtitle.textContent = catObj
+        ? `目前主題：${catObj.icon} ${catObj.title} — 勾選鍋具與食材即可快速篩選`
+        : "勾選鍋具與食材即可快速篩選";
+
+      renderCategoryTabs();
+      renderRecipes();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      state.view = "home";
+      detailView.classList.add("hidden");
+      homeView.classList.remove("hidden");
+      btnBackHome.classList.add("hidden");
+      heroSubtitle.textContent = "點選料理主題 → 勾選現有鍋具與食材 → 照著比例與火候快速出餐";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 6. 事件綁定與初始化
+    // =========================================================================
+    btnBackHome.addEventListener("click", goHome);
+
+    modeLoose.addEventListener("click", () => {
+      state.matchMode = "loose";
+      modeLoose.classList.add("active");
+      modeStrict.classList.remove("active");
+      renderRecipes();
+    });
+
+    modeStrict.addEventListener("click", () => {
+      state.matchMode = "strict";
+      modeStrict.classList.add("active");
+      modeLoose.classList.remove("active");
+      renderRecipes();
+    });
+
+    btnClearChecks.addEventListener("click", () => {
+      state.selectedAppliances.clear();
+      state.selectedIngredients.clear();
+      renderFilterChips();
+      renderRecipes();
+    });
+
+    renderHome();
+    renderFilterChips();
+  </script>
+</body>
+</html>
