@@ -17,11 +17,11 @@
       --filter-border: #fde68a;
       --card-green-bg: #f2fbf5;
       --card-green-border: #86efac;
+      --gen-bg: #eff6ff;
+      --gen-border: #93c5fd;
       --warn-bg: #fef2f2;
       --warn-text: #b91c1c;
       --warn-border: #fecaca;
-      --tag-bg: #eef2ff;
-      --tag-text: #3730a3;
       --radius: 14px;
       --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
@@ -168,7 +168,7 @@
       border-radius: var(--radius);
       padding: 18px 18px 16px;
       box-shadow: var(--shadow);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .filter-header {
@@ -273,7 +273,7 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .cat-tab {
@@ -305,37 +305,134 @@
       color: var(--muted);
     }
 
-    /* 食譜卡片（重點色塊風格） */
+    /* ⚡ 萬用料理公式產生器卡片 */
+    .generator-card {
+      background: var(--gen-bg);
+      border: 2.5px solid var(--gen-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.1);
+      margin-bottom: 24px;
+    }
+
+    .gen-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1.5px dashed #93c5fd;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .gen-title {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .portion-group {
+      display: inline-flex;
+      background: #dbeafe;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .portion-btn {
+      border: none;
+      background: transparent;
+      color: #1e40af;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .portion-btn.active {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .gen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .gen-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .gen-box-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-bottom: 4px;
+    }
+
+    .gen-box-val {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    /* 料理視覺圖卡橫幅 + 視覺化時間軸 */
     .recipe-list {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 22px;
     }
 
     .recipe-card {
       background: var(--card-green-bg);
       border: 2px solid var(--card-green-border);
       border-radius: var(--radius);
-      padding: 20px;
+      overflow: hidden;
       box-shadow: var(--shadow);
     }
 
-    .recipe-head {
+    .visual-banner {
+      position: relative;
+      width: 100%;
+      min-height: 156px;
+      padding: 18px 20px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1.5px dashed #86efac;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      align-items: center;
+      gap: 16px;
+      color: #fff;
+      background: var(--banner-bg, linear-gradient(135deg, #15803d 0%, #166534 100%));
     }
 
-    .recipe-title {
-      margin: 0;
-      font-size: 1.28rem;
+    .visual-banner-text {
+      z-index: 2;
+      max-width: 72%;
+    }
+
+    .visual-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .visual-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.22rem, 2.4vw, 1.5rem);
       font-weight: 800;
-      color: #14532d;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
     }
 
     .badges {
@@ -346,36 +443,107 @@
     }
 
     .badge-appliances {
-      background: #15803d;
+      background: rgba(0, 0, 0, 0.28);
       color: #fff;
       padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
     }
 
     .badge-time {
       background: #ffffff;
-      color: #166534;
-      border: 1px solid #86efac;
+      color: #14532d;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.83rem;
+      font-weight: 800;
     }
 
     .badge-missing {
       background: #fef3c7;
       color: #92400e;
-      border: 1px solid #fcd34d;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 800;
+    }
+
+    .visual-svg-wrap {
+      flex-shrink: 0;
+      width: 112px;
+      height: 112px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.2);
+    }
+
+    .recipe-body {
+      padding: 18px 20px 20px;
+    }
+
+    /* 視覺化步驟流程時間軸 */
+    .timeline-wrap {
+      background: #ffffff;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-header {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #15803d;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .tl-node {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 10px 12px;
+      position: relative;
+    }
+
+    .tl-step-num {
+      display: inline-block;
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .tl-time {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #166534;
+    }
+
+    .tl-action {
+      font-size: 0.88rem;
+      color: #374151;
+      margin-top: 2px;
     }
 
     .sec-block {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.85);
       border-radius: 10px;
       padding: 12px 14px;
       margin-bottom: 11px;
@@ -420,12 +588,23 @@
       display: none !important;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .hero {
         padding: 18px 16px;
       }
-      .recipe-card {
-        padding: 16px 14px;
+      .visual-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .visual-banner-text {
+        max-width: 100%;
+      }
+      .visual-svg-wrap {
+        width: 78px;
+        height: 78px;
+      }
+      .recipe-body {
+        padding: 14px;
       }
     }
   </style>
@@ -437,7 +616,7 @@
       <div class="hero-top">
         <div>
           <h1>🍳 家庭主夫料理衝刺中心</h1>
-          <p id="heroSubtitle">點選料理主題 → 勾選現有鍋具與食材 → 照著比例與火候快速出餐</p>
+          <p id="heroSubtitle">點選料理主題 → 勾選現有鍋具與食材 → 萬用公式自動換算 ＋ 視覺化時間軸出餐</p>
         </div>
         <button id="btnBackHome" class="btn-home hidden" type="button">🏠 回主題大廳</button>
       </div>
@@ -446,11 +625,11 @@
     <!-- 第一層：首頁 6 大主題卡片 -->
     <section id="homeView" class="hub-grid" aria-label="料理主題大廳"></section>
 
-    <!-- 第二層：內頁勾選篩選器 ＋ 食譜清單 -->
+    <!-- 第二層：內頁勾選篩選器 ＋ 萬用公式產生器 ＋ 食譜清單 -->
     <section id="detailView" class="hidden" aria-label="食譜篩選與清單">
       <div class="filter-panel">
         <div class="filter-header">
-          <h2 class="filter-title">📌 勾選你手邊「現有鍋具」與「現有食材」：</h2>
+          <h2 class="filter-title">📌 勾選你手邊「現有鍋具」與「現有食材」（勾選後自動搜尋全部食譜並啟動萬用公式）：</h2>
           <div class="filter-controls">
             <button id="modeLoose" class="mode-pill active" type="button" title="勾選的項目只要符合其一就顯示">符合任一勾選</button>
             <button id="modeStrict" class="mode-pill" type="button" title="你勾選的食材都能做，或只差 1～2 樣">現有材料可做（含差1~2樣）</button>
@@ -471,6 +650,9 @@
         <div id="flourSpiceChips" class="chip-grid"></div>
       </div>
 
+      <!-- ⚡ 萬用料理公式產生器（勾選任意肉品/鍋具/調味時自動出現） -->
+      <div id="formulaGenerator" class="generator-card hidden" aria-label="萬用料理公式產生器"></div>
+
       <div id="categoryTabs" class="cat-bar" aria-label="主題分類切換"></div>
 
       <div class="result-bar">
@@ -484,7 +666,7 @@
 
   <script>
     // =========================================================================
-    // 1. 鍋具與食材設定（未來新增鍋具或食材，直接加在這裡即可）
+    // 1. 鍋具與食材設定
     // =========================================================================
     const APPLIANCES = [
       "飛利浦氣炸鍋",
@@ -538,7 +720,122 @@
     };
 
     // =========================================================================
-    // 2. 六大料理主題設定
+    // 2. 萬用料理公式產生器規則庫（自動計算肉重、調味、火候與配菜建議）
+    // =========================================================================
+    const PROTEIN_PROFILES = {
+      "無骨雞腿": { baseWeight: 200, unit: "片 (約200g)", moistureTip: "肉面劃2刀斷筋，雞皮朝下先逼油", defaultSpiceRatio: 0.038 },
+      "雞胸肉": { baseWeight: 180, unit: "塊 (約180g)", moistureTip: "逆紋切厚片或粗條，醃料中多加 5% 清水抓勻防柴", defaultSpiceRatio: 0.035 },
+      "松阪豬": { baseWeight: 200, unit: "片 (約200g)", moistureTip: "整塊烹調鎖住肉汁，熟後「逆紋斜切」最脆彈", defaultSpiceRatio: 0.032 },
+      "梅花豬": { baseWeight: 200, unit: "份 (約200g)", moistureTip: "若為厚片可先用刀背略拍鬆；若為肉片則鋪平勿結團", defaultSpiceRatio: 0.035 },
+      "豬肉火鍋片": { baseWeight: 150, unit: "份 (約150g)", moistureTip: "肉片極薄易熟，變色即起鍋或最後再回鍋拌炒", defaultSpiceRatio: 0.025 },
+      "嫩煎里肌牛排": { baseWeight: 220, unit: "片 (約220g)", moistureTip: "烹調前務必擦乾表面血水，起鍋後靜置 3～4 分鐘再切", defaultSpiceRatio: 0.012 },
+      "牛肋條": { baseWeight: 300, unit: "份 (約300g)", moistureTip: "切 3～4cm 塊狀先汆燙去血水，適合長時間燉煮化開筋膜", defaultSpiceRatio: 0.03 },
+      "香腸": { baseWeight: 150, unit: "約2條 (150g)", moistureTip: "表面可劃斜刀幫助受熱與逼油，避免外焦內生", defaultSpiceRatio: 0 },
+      "漢堡排": { baseWeight: 180, unit: "片 (約180g)", moistureTip: "厚度較高，先中小火煎定型再加少許水蓋鍋悶熟中心", defaultSpiceRatio: 0 },
+      "紅龍雞塊": { baseWeight: 150, unit: "約6塊 (150g)", moistureTip: "免退冰直接烹調，平鋪不重疊最酥脆", defaultSpiceRatio: 0 },
+      "薯條": { baseWeight: 150, unit: "份 (約150g)", moistureTip: "免退冰，中途務必搖晃翻面讓受熱均勻", defaultSpiceRatio: 0 },
+      "水餃": { baseWeight: 250, unit: "約12顆", moistureTip: "冷凍直接下鍋，搭配粉水 1:12 煎出冰花或水煮", defaultSpiceRatio: 0 },
+      "牛肉捲": { baseWeight: 250, unit: "條", moistureTip: "表面可噴極少許水再進氣炸鍋或烤箱，外皮酥脆不乾硬", defaultSpiceRatio: 0 }
+    };
+
+    const APPLIANCE_GUIDES = {
+      "飛利浦氣炸鍋": {
+        method: "180°C 氣炸 10～12 分鐘熟透 → 轉 200°C 搶酥 3～5 分鐘",
+        note: "若使用紐澳良醃漬料，最後高溫階段需留意糖分上色，避免表面焦黑。"
+      },
+      "32L上下火烤箱": {
+        method: "上下火預熱 200～210°C，中層烤 18～25 分鐘（視厚度調整）",
+        note: "烤盤鋪烘焙紙方便清洗；若上色太快可於最後 5 分鐘加蓋鋁箔紙。"
+      },
+      "大同電鍋": {
+        method: "外鍋放 0.8～1 杯水（約 15～18 分鐘），跳起後再悶 5 分鐘",
+        note: "適合清蒸與軟嫩口感；盤底可鋪洋蔥絲或高麗菜吸收鮮美肉汁。"
+      },
+      "飛利浦萬用鍋": {
+        method: "難熟肉類（牛肋條/厚肉塊）高壓 20 分鐘；一般肉排/肉片無水焗烤或蒸煮 8～10 分鐘",
+        note: "加壓過程食材會出水，蒸煮或燉煮時水量只需平底鍋的一半即可。"
+      },
+      "鑄鐵鍋": {
+        method: "中小火預熱鍋身，煎上色後轉小火蓋鍋悶煮，蓄熱極佳",
+        note: "鑄鐵鍋保溫性強，關火後餘溫仍會持續加熱，起鍋時間可提早 1 分鐘。"
+      },
+      "平底鍋": {
+        method: "中高火熱鍋下油，兩面煎上色後轉中小火熟透（約 6～12 分鐘）",
+        note: "下鍋前把食材表面水分擦乾，煎出來的梅納反應香氣最足。"
+      }
+    };
+
+    // =========================================================================
+    // 3. 內建離線 SVG 料理視覺圖卡庫（100% 離線不破圖）
+    // =========================================================================
+    const VISUAL_THEMES = {
+      chicken: {
+        bg: "linear-gradient(135deg, #b91c1c 0%, #ea580c 100%)",
+        svg: `<svg viewBox="0 0 100 100" width="76" height="76" fill="none">
+          <ellipse cx="50" cy="68" rx="36" ry="12" fill="rgba(255,255,255,0.25)"/>
+          <path d="M26 52C26 35 44 26 60 32C70 36 74 47 68 56C62 65 44 66 32 60C28 58 26 55 26 52Z" fill="#FDE68A" stroke="#fff" stroke-width="3"/>
+          <path d="M67 45L82 36C85 34 89 37 87 41L84 44L87 47C89 50 85 54 81 51L67 49" fill="#FEF3C7" stroke="#fff" stroke-width="2.5"/>
+          <path d="M36 39C42 36 50 37 55 41" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      pork: {
+        bg: "linear-gradient(135deg, #c2410c 0%, #d97706 100%)",
+        svg: `<svg viewBox="0 0 100 100" width="76" height="76" fill="none">
+          <rect x="20" y="34" width="60" height="34" rx="14" fill="#FDBA74" stroke="#fff" stroke-width="3"/>
+          <path d="M28 45H72M28 55H72" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="35" cy="24" r="3" fill="#fff"/><circle cx="50" cy="20" r="3" fill="#fff"/><circle cx="65" cy="24" r="3" fill="#fff"/>
+        </svg>`
+      },
+      beef: {
+        bg: "linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%)",
+        svg: `<svg viewBox="0 0 100 100" width="76" height="76" fill="none">
+          <path d="M22 50C22 34 40 28 62 30C76 32 82 44 76 58C70 70 46 72 30 65C24 62 22 56 22 50Z" fill="#FCA5A5" stroke="#fff" stroke-width="3"/>
+          <path d="M34 42L48 56M46 38L60 52M58 36L68 46" stroke="#7F1D1D" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      pot: {
+        bg: "linear-gradient(135deg, #b45309 0%, #ca8a04 100%)",
+        svg: `<svg viewBox="0 0 100 100" width="76" height="76" fill="none">
+          <rect x="24" y="42" width="52" height="32" rx="10" fill="#FEF08A" stroke="#fff" stroke-width="3"/>
+          <path d="M20 42H80" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M42 35H58" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M38 26C38 21 42 21 42 16M50 26C50 21 54 21 54 16M62 26C62 21 66 21 66 16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      veggie: {
+        bg: "linear-gradient(135deg, #15803d 0%, #059669 100%)",
+        svg: `<svg viewBox="0 0 100 100" width="76" height="76" fill="none">
+          <path d="M50 74C32 74 22 60 24 44C26 30 40 24 50 32C60 24 74 30 76 44C78 60 68 74 50 74Z" fill="#86EFAC" stroke="#fff" stroke-width="3"/>
+          <path d="M50 72V40M50 56L38 46M50 50L62 40" stroke="#166534" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      brunch: {
+        bg: "linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%)",
+        svg: `<svg viewBox="0 0 100 100" width="76" height="76" fill="none">
+          <ellipse cx="50" cy="62" rx="32" ry="11" fill="#FDE047" stroke="#fff" stroke-width="2.5"/>
+          <ellipse cx="50" cy="52" rx="30" ry="10" fill="#FEF08A" stroke="#fff" stroke-width="2.5"/>
+          <ellipse cx="50" cy="42" rx="28" ry="9" fill="#FEF9C3" stroke="#fff" stroke-width="2.5"/>
+          <rect x="44" y="34" width="12" height="7" rx="2" fill="#F59E0B"/>
+        </svg>`
+      },
+      baking: {
+        bg: "linear-gradient(135deg, #6d28d9 0%, #9333ea 100%)",
+        svg: `<svg viewBox="0 0 100 100" width="76" height="76" fill="none">
+          <path d="M22 62C22 42 35 32 50 32C65 32 78 42 78 62H22Z" fill="#FDE68A" stroke="#fff" stroke-width="3"/>
+          <path d="M38 40L44 50M50 38L54 50M62 41L64 50" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      formula: {
+        bg: "linear-gradient(135deg, #0f766e 0%, #0d9488 100%)",
+        svg: `<svg viewBox="0 0 100 100" width="76" height="76" fill="none">
+          <rect x="28" y="24" width="44" height="52" rx="8" fill="#CCFBF1" stroke="#fff" stroke-width="3"/>
+          <path d="M38 40H62M38 52H62M38 64H52" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`
+      }
+    };
+
+    // =========================================================================
+    // 4. 六大料理主題設定
     // =========================================================================
     const CATEGORIES = [
       {
@@ -592,17 +889,25 @@
     ];
 
     // =========================================================================
-    // 3. 食譜資料庫（每道包含：動作、食材比例、時間與火候、注意事項）
+    // 5. 食譜資料庫（含 visualTheme 與視覺化時間軸 timeline）
     // =========================================================================
     const RECIPES = [
       {
         id: "new-orleans-thigh",
         category: "airfryer-oven",
+        visualTheme: "chicken",
+        kicker: "人氣招牌・脆皮多汁",
         title: "🍗 紐澳良脆皮無骨雞腿排",
         appliances: ["飛利浦氣炸鍋", "32L上下火烤箱"],
         time: "約 18 分鐘",
         ingredients: ["無骨雞腿", "紐澳良醃漬料", "酪梨油", "洋蔥"],
         ratio: "無骨雞腿排 2 片（約 400g）＋ 紐澳良醃漬料 15g（約肉重 3.5%～4%）＋ 酪梨油 5ml（1 小匙）＋ 洋蔥 1/2 顆切絲鋪底",
+        timeline: [
+          { step: "階段 1｜備料醃漬", time: "冷藏 30 分", action: "肉面劃2刀斷筋，抹15g紐澳良粉與少許油" },
+          { step: "階段 2｜逼出雞油", time: "180°C・10 分", action: "洋蔥鋪底，雞腿「皮朝下」放入氣炸" },
+          { step: "階段 3｜高溫搶酥", time: "200°C・6~8 分", action: "翻面改「皮朝上」，把雞皮烤至金黃酥脆" },
+          { step: "階段 4｜鎖汁出餐", time: "靜置 2 分", action: "夾出稍微靜置再切塊，肉汁不流失" }
+        ],
         steps: [
           "雞腿排肉面劃 2 刀斷筋，均勻抹上紐澳良醃漬料與酪梨油，冷藏醃 30 分鐘以上（若已冷凍分裝，先冷藏退冰並擦乾表面水分）。",
           "氣炸鍋內鍋鋪上洋蔥絲，雞腿排「皮朝下」放入，設定 180°C 氣炸 10 分鐘。",
@@ -614,11 +919,18 @@
       {
         id: "new-orleans-chicken-breast",
         category: "airfryer-oven",
+        visualTheme: "chicken",
+        kicker: "高蛋白不乾柴・快手菜",
         title: "🍗 紐澳良嫩烤雞胸條（不乾柴版）",
         appliances: ["飛利浦氣炸鍋", "32L上下火烤箱"],
         time: "約 14 分鐘",
         ingredients: ["雞胸肉", "紐澳良醃漬料", "酪梨油", "EVOO"],
         ratio: "雞胸肉 300g（切約 1.5～2cm 粗條）＋ 紐澳良醃漬料 10g ＋ 水 15ml（增加保水度）＋ 酪梨油或 EVOO 10ml",
+        timeline: [
+          { step: "階段 1｜打水保濕", time: "醃 20 分", action: "逆紋切粗條，先抓入15ml水再拌醃料與油" },
+          { step: "階段 2｜平鋪氣炸", time: "180°C・5 分", action: "平鋪於炸籃不重疊，啟動加熱" },
+          { step: "階段 3｜翻面完熟", time: "180°C・3~5 分", action: "翻面續烤至熟透，餘溫悶1分鐘即出鍋" }
+        ],
         steps: [
           "雞胸肉逆紋切成粗條，先加 15ml 水抓勻讓肉纖維吸水，再拌入紐澳良醃漬料與油，醃 20～30 分鐘。",
           "氣炸鍋鋪烘焙紙或直接放入炸籃，平鋪不要重疊。",
@@ -630,11 +942,18 @@
       {
         id: "crispy-matsusaka-pork",
         category: "airfryer-oven",
+        visualTheme: "pork",
+        kicker: "黄金六兩・脆彈焦香",
         title: "🐷 脆皮烤松阪豬（海鹽／紐澳良雙味）",
         appliances: ["飛利浦氣炸鍋", "32L上下火烤箱"],
         time: "約 16 分鐘",
         ingredients: ["松阪豬", "海鹽", "紐澳良醃漬料", "酪梨油"],
         ratio: "松阪豬 1 塊（約 300g）＋ 海鹽 3g（約肉重 1%）或紐澳良醃漬料 10g ＋ 酪梨油 5ml",
+        timeline: [
+          { step: "階段 1｜擦乾抹料", time: "靜置 15 分", action: "擦乾表面，抹少許油與海鹽或紐澳良粉" },
+          { step: "階段 2｜中溫逼油", time: "180°C・10 分", action: "整片進氣炸鍋逼出油脂" },
+          { step: "階段 3｜搶酥斜切", time: "200°C・4~6 分", action: "翻面烤至微焦脆，取出「逆紋斜切」" }
+        ],
         steps: [
           "松阪豬用廚房紙巾擦乾，抹上少許油與海鹽（或紐澳良醃漬料），靜置 15 分鐘。",
           "放入氣炸鍋以 180°C 烤 10 分鐘讓油脂釋出。",
@@ -646,11 +965,18 @@
       {
         id: "frozen-combo-airfryer",
         category: "airfryer-oven",
+        visualTheme: "chicken",
+        kicker: "免退冰・週末點心拼盤",
         title: "🍟 紅龍雞塊＋薯條免顧火雙拼",
         appliances: ["飛利浦氣炸鍋", "32L上下火烤箱"],
         time: "約 15 分鐘",
         ingredients: ["紅龍雞塊", "薯條"],
         ratio: "紅龍雞塊 6～8 塊 ＋ 冷凍薯條 150～200g（依家人食量調整）",
+        timeline: [
+          { step: "階段 1｜直接入籃", time: "0 分準備", action: "冷凍雞塊與薯條免退冰直接鋪平" },
+          { step: "階段 2｜初段加熱", time: "185°C・10 分", action: "定型加熱後拉出炸籃晃動翻面" },
+          { step: "階段 3｜高溫酥脆", time: "200°C・3~5 分", action: "逼出表面酥脆感即可盛盤" }
+        ],
         steps: [
           "冷凍薯條與紅龍雞塊皆無需提前退冰，直接放入氣炸鍋（若量多可分兩層或用 32L 烤箱平鋪）。",
           "設定 185°C 氣炸 10 分鐘，拉出炸籃大力晃動翻面。",
@@ -662,11 +988,18 @@
       {
         id: "pressure-beef-ribs",
         category: "pot-steamer",
+        visualTheme: "pot",
+        kicker: "一鍋到底・軟嫩化口",
         title: "🍲 萬用鍋番茄洋蔥燉牛肋條",
         appliances: ["飛利浦萬用鍋"],
         time: "約 45 分鐘（含升壓與洩壓）",
         ingredients: ["牛肋條", "洋蔥", "海鹽", "酪梨油"],
         ratio: "牛肋條 600g（切 3～4cm 塊）＋ 洋蔥 1.5 顆切絲 ＋ 番茄切塊或番茄糊適量 ＋ 水 150～200ml ＋ 海鹽 4～5g（起鍋前調整）",
+        timeline: [
+          { step: "階段 1｜汆燙炒香", time: "約 8 分", action: "牛肋條汆燙去浮末；萬用鍋炒軟洋蔥絲" },
+          { step: "階段 2｜高壓燉煮", time: "高壓 22 分", action: "加水蓋過一半食材，選牛羊肉模式加壓" },
+          { step: "階段 3｜洩壓調味", time: "洩壓 15 分", action: "自然洩壓開蓋，最後下海鹽調味" }
+        ],
         steps: [
           "牛肋條切塊後，冷水下鍋汆燙去浮末，撈出用溫水沖淨備用。",
           "啟動萬用鍋「烤肉／煎炒」模式，放少許酪梨油先炒香洋蔥絲至微軟甜，再放入牛肋條略炒。",
@@ -678,11 +1011,18 @@
       {
         id: "steamed-pork-shoulder",
         category: "pot-steamer",
+        visualTheme: "pot",
+        kicker: "零油煙・肉汁拌飯神器",
         title: "🐷 蒜蔥洋蔥蒸梅花豬肉片",
         appliances: ["飛利浦萬用鍋", "大同電鍋"],
         time: "約 20 分鐘",
         ingredients: ["梅花豬", "洋蔥", "蔥", "海鹽", "EVOO"],
         ratio: "梅花豬肉片 300g ＋ 洋蔥 1/2 顆切絲鋪底 ＋ 蔥花適量 ＋ 海鹽 3g ＋ EVOO 1 大匙",
+        timeline: [
+          { step: "階段 1｜鋪底擺盤", time: "3 分", action: "深盤底鋪洋蔥絲，梅花豬肉片分散鋪平" },
+          { step: "階段 2｜淋油調味", time: "1 分", action: "撒海鹽、蔥花與 EVOO，加蓋防滴水" },
+          { step: "階段 3｜電鍋蒸熟", time: "外鍋 1 杯水", action: "電鍋跳起（或萬用鍋蒸煮 8 分）即完成" }
+        ],
         steps: [
           "耐熱深盤底部鋪上洋蔥絲，再將梅花豬肉片一片片鋪開（不要死命壓成一團，才容易熟透）。",
           "撒上海鹽、蔥花與 EVOO，盤面可蓋一層耐熱保鮮膜或盤子防滴水。",
@@ -694,11 +1034,17 @@
       {
         id: "rice-cooker-greens",
         category: "pot-steamer",
+        visualTheme: "veggie",
+        kicker: "8 分鐘翠綠青菜・免開火",
         title: "🥬 電鍋無水快蒸空心菜／地瓜葉／A菜",
         appliances: ["大同電鍋"],
         time: "約 8 分鐘",
         ingredients: ["空心菜", "地瓜葉", "A菜", "蔥", "海鹽", "酪梨油"],
         ratio: "葉菜類 1 把（約 250～300g，洗淨瀝乾）＋ 蔥花或蒜末適量 ＋ 海鹽 2～2.5g ＋ 酪梨油 1 大匙",
+        timeline: [
+          { step: "階段 1｜甩水拌油", time: "2 分", action: "青菜洗淨甩乾，先拌入酪梨油鎖住翠綠" },
+          { step: "階段 2｜少水快蒸", time: "6~8 分", action: "外鍋放 0.3~0.4 杯水，轉翠綠即夾起" }
+        ],
         steps: [
           "青菜洗淨並把多餘水分甩乾，切段放入耐熱碗或盤中。",
           "淋上酪梨油、撒上海鹽與蔥花，稍微拌一下讓菜葉沾到油。",
@@ -710,11 +1056,18 @@
       {
         id: "pan-seared-steak",
         category: "pan-sear",
+        visualTheme: "beef",
+        kicker: "梅納反應・餐廳級粉嫩多汁",
         title: "🥩 梅納反應嫩煎里肌牛排",
         appliances: ["平底鍋"],
         time: "約 12 分鐘（含靜置）",
         ingredients: ["嫩煎里肌牛排", "海鹽", "酪梨油"],
         ratio: "里肌牛排 1～2 片（厚約 1.5～2cm）＋ 酪梨油 1 大匙 ＋ 海鹽 依口味撒上",
+        timeline: [
+          { step: "階段 1｜回溫擦乾", time: "20 分", action: "離開冷藏回溫，廚房紙巾徹底吸乾血水" },
+          { step: "階段 2｜高溫煎香", time: "每面 1.5 分", action: "中高火熱鍋冒微煙下牛排，兩面煎出焦香" },
+          { step: "階段 3｜靜置鎖汁", time: "靜置 4 分", action: "夾出放盤靜置再切，撒海鹽享用" }
+        ],
         steps: [
           "牛排提前 20～30 分鐘離開冷藏回溫，並用廚房紙巾把表面血水擦乾。",
           "平底鍋開中高火熱鍋，倒入酪梨油至微微冒煙，放入牛排先煎 60～90 秒不要亂動，讓底部產生焦香梅納反應。",
@@ -726,11 +1079,18 @@
       {
         id: "pork-slices-cabbage",
         category: "pan-sear",
+        visualTheme: "veggie",
+        kicker: "白飯殺手・12 分鐘家常熱炒",
         title: "🥬 洋蔥豬肉火鍋片炒高麗菜",
         appliances: ["平底鍋"],
         time: "約 12 分鐘",
         ingredients: ["豬肉火鍋片", "高麗菜", "洋蔥", "蔥", "海鹽", "酪梨油"],
         ratio: "豬肉火鍋片 200g ＋ 高麗菜 1/4 顆（約 250g 切塊）＋ 洋蔥 1/2 顆切絲 ＋ 蔥段少許 ＋ 海鹽 3g ＋ 酪梨油 1 大匙",
+        timeline: [
+          { step: "階段 1｜炒香肉片", time: "3 分", action: "爆香洋蔥絲，下火鍋肉片炒至8分熟先盛起" },
+          { step: "階段 2｜悶炒高麗菜", time: "5 分", action: "下高麗菜加2大匙水蓋鍋悶軟脆" },
+          { step: "階段 3｜合體調味", time: "2 分", action: "肉片與蔥段回鍋快拌，加海鹽起鍋" }
+        ],
         steps: [
           "平底鍋放酪梨油加熱，先下洋蔥絲炒出香氣與甜味。",
           "放入豬肉火鍋片撥散炒至變色約 8 分熟，先撥到鍋邊或盛出備用。",
@@ -742,11 +1102,17 @@
       {
         id: "burger-sausage-pan",
         category: "pan-sear",
+        visualTheme: "pork",
+        kicker: "小朋友最愛・便當主菜雙拼",
         title: "🍔 香煎漢堡排＋切片香腸雙拼",
         appliances: ["平底鍋"],
         time: "約 14 分鐘",
         ingredients: ["漢堡排", "香腸", "酪梨油"],
         ratio: "漢堡排 2 片 ＋ 香腸 2 條（斜切片或整條煎）＋ 酪梨油 1 小匙",
+        timeline: [
+          { step: "階段 1｜中小火下鍋", time: "2 分", action: "漢堡排微退冰、香腸斜切，少油入鍋" },
+          { step: "階段 2｜慢煎熟透", time: "每面 4~5 分", action: "中小火慢煎至香腸微焦、漢堡排中心全熟" }
+        ],
         steps: [
           "漢堡排先退冰至微軟，香腸切斜片或整條備用。",
           "平底鍋抹少許酪梨油，轉中小火放入漢堡排與香腸。",
@@ -758,11 +1124,17 @@
       {
         id: "corn-cheese-scallion-pancake",
         category: "brunch-frozen",
+        visualTheme: "brunch",
+        kicker: "8 分鐘早餐店神還原",
         title: "🧀 玉米起司蔥抓餅／蛋餅",
         appliances: ["平底鍋"],
         time: "約 8 分鐘",
         ingredients: ["抓餅皮", "蛋餅皮", "玉米罐頭", "起司片", "蔥"],
         ratio: "抓餅皮 1 片（或蛋餅皮 1～2 張）＋ 雞蛋 1 顆 ＋ 玉米粒 2 大匙（瀝乾水分）＋ 起司片 1 片 ＋ 蔥花適量",
+        timeline: [
+          { step: "階段 1｜餅皮煎酥", time: "3 分", action: "抓餅或蛋餅皮免退冰，中小火煎至兩面微酥" },
+          { step: "階段 2｜合體融起司", time: "3 分", action: "淋玉米蔥蛋液與餅皮貼合，放起司片捲起" }
+        ],
         steps: [
           "雞蛋打散加入蔥花與瀝乾的玉米粒；平底鍋少許油，先放抓餅皮（免退冰）中小火煎至兩面微酥。",
           "將蛋液淋在餅皮上（或另起一鍋煎蛋皮後疊上），趁蛋液未全熟放上起司片。",
@@ -774,11 +1146,18 @@
       {
         id: "crispy-skirt-dumplings",
         category: "brunch-frozen",
+        visualTheme: "brunch",
+        kicker: "金黃脆底・粉水比例 1:12",
         title: "🥟 冰花煎餃（中筋麵粉水比例）",
         appliances: ["平底鍋"],
         time: "約 12 分鐘",
         ingredients: ["水餃", "中筋麵粉", "酪梨油"],
         ratio: "冷凍水餃 12～15 顆 ＋ 麵粉水：中筋麵粉 10g ＋ 水 120ml ＋ 酪梨油 1 大匙（比例約 粉:水:油 = 1 : 12 : 1）",
+        timeline: [
+          { step: "階段 1｜排餃定型", time: "1 分", action: "熱鍋下油排入冷凍水餃，底部略煎定型" },
+          { step: "階段 2｜加蓋燜熟", time: "中火 7~8 分", action: "倒入1:12麵粉水淹過1/3餃子，立刻蓋鍋" },
+          { step: "階段 3｜收乾成花", time: "中小火 2 分", action: "開蓋把水分收乾至底部金黃冰花，倒扣盛盤" }
+        ],
         steps: [
           "中筋麵粉與水拌勻成無顆粒麵粉水備用；平底鍋放酪梨油熱鍋。",
           "冷凍水餃整齊排入鍋中，先煎約 1 分鐘讓底部略定型。",
@@ -790,11 +1169,18 @@
       {
         id: "milk-pancake",
         category: "brunch-frozen",
+        visualTheme: "brunch",
+        kicker: "濃郁奶香・週末親子早午餐",
         title: "🥞 保久乳香濃鬆餅",
         appliances: ["平底鍋"],
         time: "約 12 分鐘",
         ingredients: ["水手牌鬆餅粉", "保久乳", "酪梨油"],
         ratio: "水手牌鬆餅粉 150g ＋ 保久乳 約 110～120ml（可再加 1 顆蛋讓口感更豐富）＋ 鍋用酪梨油少許",
+        timeline: [
+          { step: "階段 1｜輕拌麵糊", time: "2 分", action: "鬆餅粉＋保久乳拌至無乾粉即可，勿過度攪拌" },
+          { step: "階段 2｜小火煎泡", time: "正面 2 分", action: "小火舀入麵糊，等表面冒滿小泡泡再翻面" },
+          { step: "階段 3｜翻面金黃", time: "背面 1 分", action: "翻面續煎 1 分鐘至兩面均勻金黃" }
+        ],
         steps: [
           "鬆餅粉與保久乳倒入碗中，用打蛋器或湯匙拌勻成滑順麵糊（保留一點小顆粒沒關係，不要過度攪拌出筋）。",
           "平底鍋用小火熱鍋，刷上極薄一層酪梨油。",
@@ -806,11 +1192,19 @@
       {
         id: "cast-iron-rustic-bread",
         category: "baking-dessert",
+        visualTheme: "baking",
+        kicker: "外脆內Q・歐式麵包專武",
         title: "🥖 免揉鑄鐵鍋歐式鄉村麵包",
         appliances: ["鑄鐵鍋", "32L上下火烤箱"],
         time: "發酵約 2～4 小時 ＋ 烘烤 35 分鐘",
         ingredients: ["高筋麵粉", "海鹽", "EVOO"],
         ratio: "高筋麵粉 300g ＋ 水 210g（含水率 70%）＋ 海鹽 5g ＋ 速發乾酵母 2.5g ＋ EVOO 10g",
+        timeline: [
+          { step: "階段 1｜免揉發酵", time: "1.5~2 小時", action: "材料拌成團，室溫發酵至2倍大（或冷藏一晚）" },
+          { step: "階段 2｜預熱鑄鐵鍋", time: "230°C・25 分", action: "麵團整圓二發；鑄鐵鍋連蓋進烤箱預熱" },
+          { step: "階段 3｜蓋蓋蒸烤", time: "230°C・25 分", action: "連烘焙紙放入熱鍋，蓋蓋烤出爆發膨脹" },
+          { step: "階段 4｜開蓋上色", time: "210°C・8~10 分", action: "取下鍋蓋烤至外皮酥脆焦香" }
+        ],
         steps: [
           "高筋麵粉、海鹽、乾酵母與水、EVOO 拌成看不到乾粉的麵團（免揉，蓋保鮮膜室溫發酵 1.5～2 小時至約 2 倍大，或冷藏低溫發酵一晚）。",
           "麵團簡單整圓後放在烘焙紙上，進行二次發酵約 30～40 分鐘；同時將鑄鐵鍋連鍋蓋放入 32L 烤箱，上下火 230°C 預熱 25 分鐘。",
@@ -822,11 +1216,18 @@
       {
         id: "egg-tart-westgold",
         category: "baking-dessert",
+        visualTheme: "baking",
+        kicker: "現烤出爐・下午茶秒殺款",
         title: "🥧 零失敗葡式大蛋塔（保久乳版）",
         appliances: ["32L上下火烤箱", "飛利浦氣炸鍋"],
         time: "約 25 分鐘",
         ingredients: ["冷凍大蛋塔皮", "保久乳"],
         ratio: "冷凍大蛋塔皮 6 個 ＋ 蛋塔液：保久乳 160g ＋ 雞蛋 2 顆 ＋ 細砂糖 35～40g（若想更奶香可替換部分液體為鮮奶油或煉乳）",
+        timeline: [
+          { step: "階段 1｜預熱退冰", time: "5~8 分", action: "烤箱預熱210°C；冷凍大蛋塔皮室溫略退冰" },
+          { step: "階段 2｜過篩蛋液", time: "3 分", action: "蛋＋糖＋保久乳輕拌並過篩，倒入8分滿" },
+          { step: "階段 3｜高溫烘烤", time: "210°C・18~22 分", action: "烤至表面出現焦糖斑點、中心微晃出爐" }
+        ],
         steps: [
           "32L 烤箱上下火預熱至 210°C；冷凍大蛋塔皮先排入烤盤室溫退冰約 5～8 分鐘。",
           "蛋、糖與保久乳輕輕拌勻（不要打發以免產生太多氣泡），過篩一次讓蛋塔液更細緻。",
@@ -838,11 +1239,18 @@
       {
         id: "formula-marinade-base",
         category: "formulas",
+        visualTheme: "formula",
+        kicker: "1公斤大包裝・精準克數換算",
         title: "⚖️ 紐澳良醃漬料黃金比例公式",
         appliances: ["飛利浦氣炸鍋", "32L上下火烤箱", "平底鍋"],
         time: "醃漬 20～30 分鐘",
         ingredients: ["紐澳良醃漬料", "無骨雞腿", "雞胸肉", "松阪豬", "酪梨油", "EVOO"],
         ratio: "調味粉重量 ＝ 食材重量 × 3%～4%（例如 500g 肉用 15～20g 粉）＋ 油脂約食材重量 1.5%～2%（雞胸可多加 5% 水保濕）",
+        timeline: [
+          { step: "階段 1｜秤重抓粉", time: "1 分", action: "肉重(g) × 3.5% ＝ 紐澳良醃漬料克數" },
+          { step: "階段 2｜抹油抓勻", time: "2 分", action: "先加少許油或水，再撒粉讓香料均勻附著" },
+          { step: "階段 3｜冷藏或分裝", time: "20~30 分", action: "冷藏入味，或依單餐份量分袋冷凍" }
+        ],
         steps: [
           "先秤出肉或蔬菜的重量（g），用電子秤抓出約 3.5% 的紐澳良醃漬料。",
           "先抹一層薄油或少許水，再均勻撒粉抓勻，讓香料貼合食材表面。",
@@ -854,11 +1262,18 @@
       {
         id: "formula-flour-ratio",
         category: "formulas",
+        visualTheme: "formula",
+        kicker: "烘焙與麵點・基礎比例速查",
         title: "🌾 麵粉類與蛋塔液常用比例速查",
         appliances: ["鑄鐵鍋", "32L上下火烤箱", "平底鍋"],
         time: "備料速查",
         ingredients: ["高筋麵粉", "中筋麵粉", "低筋麵粉", "水手牌鬆餅粉", "保久乳", "冷凍大蛋塔皮"],
         ratio: "① 冰花水：中筋麵粉 1 : 水 12 : 油 1　② 歐式麵包：高筋麵粉 100% : 水 70% : 鹽 1.7% : 酵母 0.8%　③ 蛋塔液：蛋 2 顆 : 保久乳 160g : 糖 35g",
+        timeline: [
+          { step: "公式 1｜冰花水", time: "1:12:1", action: "中筋麵粉 10g ＋ 水 120ml ＋ 油 10ml" },
+          { step: "公式 2｜歐式麵包", time: "70% 含水", action: "高粉 300g ＋ 水 210g ＋ 鹽 5g ＋ 酵母 2.5g" },
+          { step: "公式 3｜大蛋塔液", time: "6顆份", action: "蛋 2 顆 ＋ 保久乳 160g ＋ 糖 35g" }
+        ],
         steps: [
           "做冰花煎餃前，先用 10g 中筋麵粉＋120ml 水調勻，搖晃均勻後再倒入鍋中。",
           "做免揉麵包時，先將乾料混勻再倒入水分，拌成無乾粉團狀即可進入發酵。",
@@ -870,14 +1285,15 @@
     ];
 
     // =========================================================================
-    // 4. 狀態與 DOM 元素
+    // 6. 狀態與 DOM 元素
     // =========================================================================
     const state = {
       view: "home", // "home" | "detail"
       activeCategory: "all", // "all" or category id
       selectedAppliances: new Set(),
       selectedIngredients: new Set(),
-      matchMode: "loose" // "loose" | "strict"
+      matchMode: "loose", // "loose" | "strict"
+      portions: 2 // 1 | 2 | 4
     };
 
     const homeView = document.getElementById("homeView");
@@ -888,6 +1304,7 @@
     const meatFrozenChips = document.getElementById("meatFrozenChips");
     const pantryChips = document.getElementById("pantryChips");
     const flourSpiceChips = document.getElementById("flourSpiceChips");
+    const formulaGenerator = document.getElementById("formulaGenerator");
     const categoryTabs = document.getElementById("categoryTabs");
     const recipeList = document.getElementById("recipeList");
     const resultCount = document.getElementById("resultCount");
@@ -897,7 +1314,7 @@
     const btnClearChecks = document.getElementById("btnClearChecks");
 
     // =========================================================================
-    // 5. 渲染函式
+    // 7. 渲染函式
     // =========================================================================
     function renderHome() {
       homeView.innerHTML = "";
@@ -938,6 +1355,14 @@
           setRef.delete(label);
           chip.classList.remove("checked");
         }
+
+        // 勾選任何條件時自動切換至「全部食譜」搜尋，避免停在單一分類漏掉菜色
+        if (state.selectedAppliances.size > 0 || state.selectedIngredients.size > 0) {
+          state.activeCategory = "all";
+          renderCategoryTabs();
+        }
+
+        renderFormulaGenerator();
         renderRecipes();
       });
 
@@ -965,6 +1390,114 @@
       flourSpiceChips.innerHTML = "";
       INGREDIENTS.flourSpice.forEach((item) => {
         flourSpiceChips.appendChild(createChip(item, state.selectedIngredients, "食材"));
+      });
+    }
+
+    // ⚡ 萬用料理公式產生器渲染
+    function renderFormulaGenerator() {
+      const apps = Array.from(state.selectedAppliances);
+      const ings = Array.from(state.selectedIngredients);
+
+      if (apps.length === 0 && ings.length === 0) {
+        formulaGenerator.classList.add("hidden");
+        return;
+      }
+
+      formulaGenerator.classList.remove("hidden");
+
+      const selectedProteins = ings.filter((i) => PROTEIN_PROFILES[i]);
+      const selectedVeggies = ings.filter((i) => ["高麗菜", "空心菜", "地瓜葉", "A菜", "洋蔥", "蔥", "玉米罐頭"].includes(i));
+      const hasNewOrleans = ings.includes("紐澳良醃漬料");
+      const hasSeaSalt = ings.includes("海鹽");
+      const p = state.portions;
+
+      // 1. 食材與克數換算
+      let ratioHtml = "";
+      if (selectedProteins.length > 0) {
+        const lines = selectedProteins.map((prot) => {
+          const info = PROTEIN_PROFILES[prot];
+          const totalG = info.baseWeight * p;
+          let seasoningText = "";
+          if (info.defaultSpiceRatio > 0) {
+            if (hasNewOrleans) {
+              const spiceG = Math.round(totalG * info.defaultSpiceRatio);
+              seasoningText = ` ＋ 紐澳良醃漬料 <strong>${spiceG}g</strong>（約${(info.defaultSpiceRatio * 100).toFixed(1)}%）`;
+            } else if (hasSeaSalt) {
+              const saltG = Math.max(1.5, (totalG * 0.01).toFixed(1));
+              seasoningText = ` ＋ 海鹽 <strong>${saltG}g</strong>（約1%）`;
+            } else {
+              const spiceG = Math.round(totalG * info.defaultSpiceRatio);
+              const saltG = Math.max(1.5, (totalG * 0.01).toFixed(1));
+              seasoningText = ` ＋ 建議調味：紐澳良粉 <strong>${spiceG}g</strong> 或海鹽 <strong>${saltG}g</strong>`;
+            }
+          }
+          return `<div>• <strong>${prot}</strong>：約 <strong>${totalG}g</strong>（${p} 份）${seasoningText}</div>`;
+        });
+        ratioHtml = lines.join("");
+      } else if (selectedVeggies.length > 0) {
+        const vegG = 150 * p;
+        const saltG = Math.max(1.5, (vegG * 0.008).toFixed(1));
+        ratioHtml = `<div>• <strong>${selectedVeggies.join("、")}</strong>：合計約 <strong>${vegG}g</strong> ＋ 海鹽 <strong>${saltG}g</strong> ＋ 油脂 <strong>${5 * p}ml</strong></div>`;
+      } else {
+        ratioHtml = `<div>• 已選食材：<strong>${ings.join("、")}</strong>（建議依 ${p} 人份抓主食約 ${200 * p}g）</div>`;
+      }
+
+      if (selectedVeggies.length > 0 && selectedProteins.length > 0) {
+        ratioHtml += `<div style="margin-top:4px;color:#1d4ed8;">＋ 搭配蔬菜（${selectedVeggies.join("、")}）：約 <strong>${100 * p}g</strong> 可鋪底吸肉汁或同鍋拌炒</div>`;
+      }
+
+      // 2. 鍋具時間與火候建議
+      let applianceHtml = "";
+      const targetApps = apps.length > 0 ? apps : ["飛利浦氣炸鍋", "平底鍋"];
+      applianceHtml = targetApps
+        .map((a) => {
+          const g = APPLIANCE_GUIDES[a];
+          return `<div style="margin-bottom:4px;">• <strong>${a}</strong>：${g ? g.method : "中火烹調至熟透"}</div>`;
+        })
+        .join("");
+
+      // 3. 關鍵處理與注意事項
+      let tipsList = [];
+      selectedProteins.forEach((prot) => {
+        tipsList.push(`${prot}：${PROTEIN_PROFILES[prot].moistureTip}`);
+      });
+      targetApps.forEach((a) => {
+        if (APPLIANCE_GUIDES[a]) tipsList.push(`${a}提醒：${APPLIANCE_GUIDES[a].note}`);
+      });
+      const tipsHtml = tipsList.slice(0, 3).map((t) => `<div>• ${t}</div>`).join("");
+
+      formulaGenerator.innerHTML = `
+        <div class="gen-header">
+          <h3 class="gen-title">⚡ 萬用料理公式產生器（即時換算）</h3>
+          <div class="portion-group" role="group" aria-label="份量切換">
+            <button type="button" class="portion-btn ${p === 1 ? "active" : ""}" data-p="1">1 人份</button>
+            <button type="button" class="portion-btn ${p === 2 ? "active" : ""}" data-p="2">2 人份</button>
+            <button type="button" class="portion-btn ${p === 4 ? "active" : ""}" data-p="4">4 人份</button>
+          </div>
+        </div>
+
+        <div class="gen-grid">
+          <div class="gen-box">
+            <div class="gen-box-title">⚖️ 自動換算用量與調味克數</div>
+            <div class="gen-box-val">${ratioHtml}</div>
+          </div>
+          <div class="gen-box">
+            <div class="gen-box-title">🔥 對應鍋具火候與時間</div>
+            <div class="gen-box-val">${applianceHtml}</div>
+          </div>
+        </div>
+
+        <div class="warn-box" style="background:#fff;border-color:#93c5fd;color:#1e3a8a;">
+          💡 <strong>實戰操作重點：</strong>
+          <div style="margin-top:4px;font-weight:500;">${tipsHtml}</div>
+        </div>
+      `;
+
+      formulaGenerator.querySelectorAll(".portion-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.portions = Number(btn.dataset.p);
+          renderFormulaGenerator();
+        });
       });
     }
 
@@ -1031,7 +1564,7 @@
         .filter((item) => item.evalRes.show);
 
       recipeList.innerHTML = "";
-      resultCount.textContent = `顯示 ${filtered.length} 道食譜`;
+      resultCount.textContent = `顯示 ${filtered.length} 道內建專屬食譜`;
 
       const summaryParts = [];
       if (state.selectedAppliances.size > 0) {
@@ -1046,8 +1579,8 @@
       if (filtered.length === 0) {
         recipeList.innerHTML = `
           <div class="empty-state">
-            <h3>目前沒有完全符合這個組合的食譜</h3>
-            <p>可以試著切換到「全部食譜」、改選「符合任一勾選」，或取消部分勾選條件。</p>
+            <h3>目前固定食譜庫沒有完全符合的菜色</h3>
+            <p>不過上方的「⚡ 萬用料理公式產生器」已經幫你算好這組材料的克數與火候囉！</p>
           </div>
         `;
         return;
@@ -1057,39 +1590,67 @@
         const card = document.createElement("article");
         card.className = "recipe-card";
 
+        const theme = VISUAL_THEMES[recipe.visualTheme] || VISUAL_THEMES.chicken;
         const stepsHtml = recipe.steps.map((s) => `<li>${s}</li>`).join("");
         const missingBadge =
           state.selectedIngredients.size > 0 && evalRes.missingIngs.length > 0
             ? `<span class="badge-missing">缺：${evalRes.missingIngs.join("、")}</span>`
             : "";
 
+        const timelineHtml = (recipe.timeline || [])
+          .map(
+            (node) => `
+            <div class="tl-node">
+              <span class="tl-step-num">${node.step}</span>
+              <div class="tl-time">⏱️ ${node.time}</div>
+              <div class="tl-action">${node.action}</div>
+            </div>
+          `
+          )
+          .join("");
+
         card.innerHTML = `
-          <div class="recipe-head">
-            <h3 class="recipe-title">${recipe.title}</h3>
-            <div class="badges">
-              <span class="badge-appliances">${recipe.appliances.join(" / ")}</span>
-              <span class="badge-time">⏱️ ${recipe.time}</span>
-              ${missingBadge}
+          <div class="visual-banner" style="--banner-bg: ${theme.bg};">
+            <div class="visual-banner-text">
+              <span class="visual-kicker">${recipe.kicker || "家庭主夫精選"}</span>
+              <h3 class="visual-title">${recipe.title}</h3>
+              <div class="badges">
+                <span class="badge-appliances">🛠️ ${recipe.appliances.join(" / ")}</span>
+                <span class="badge-time">⏱️ 總時間：${recipe.time}</span>
+                ${missingBadge}
+              </div>
+            </div>
+            <div class="visual-svg-wrap" aria-hidden="true">
+              ${theme.svg}
             </div>
           </div>
 
-          <div class="sec-block">
-            <div class="sec-label">⚖️ 食材與比例</div>
-            <div>${recipe.ratio}</div>
-          </div>
+          <div class="recipe-body">
+            <div class="timeline-wrap">
+              <div class="timeline-header">📊 料理流程與時間軸總覽</div>
+              <div class="timeline-track">
+                ${timelineHtml}
+              </div>
+            </div>
 
-          <div class="sec-block">
-            <div class="sec-label">🔪 動作步驟</div>
-            <ol class="steps-list">${stepsHtml}</ol>
-          </div>
+            <div class="sec-block">
+              <div class="sec-label">⚖️ 食材與黃金比例</div>
+              <div>${recipe.ratio}</div>
+            </div>
 
-          <div class="sec-block">
-            <div class="sec-label">🔥 時間與火候</div>
-            <div>${recipe.timing}</div>
-          </div>
+            <div class="sec-block">
+              <div class="sec-label">🔪 詳細動作步驟</div>
+              <ol class="steps-list">${stepsHtml}</ol>
+            </div>
 
-          <div class="warn-box">
-            ⚠️ 注意事項：${recipe.warning}
+            <div class="sec-block">
+              <div class="sec-label">🔥 鍋具時間與火候對照</div>
+              <div>${recipe.timing}</div>
+            </div>
+
+            <div class="warn-box">
+              ⚠️ 注意事項：${recipe.warning}
+            </div>
           </div>
         `;
         recipeList.appendChild(card);
@@ -1105,10 +1666,11 @@
 
       const catObj = CATEGORIES.find((c) => c.id === catId);
       heroSubtitle.textContent = catObj
-        ? `目前主題：${catObj.icon} ${catObj.title} — 勾選鍋具與食材即可快速篩選`
+        ? `目前主題：${catObj.icon} ${catObj.title} — 勾選鍋具與食材即可啟動萬用公式`
         : "勾選鍋具與食材即可快速篩選";
 
       renderCategoryTabs();
+      renderFormulaGenerator();
       renderRecipes();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1118,12 +1680,12 @@
       detailView.classList.add("hidden");
       homeView.classList.remove("hidden");
       btnBackHome.classList.add("hidden");
-      heroSubtitle.textContent = "點選料理主題 → 勾選現有鍋具與食材 → 照著比例與火候快速出餐";
+      heroSubtitle.textContent = "點選料理主題 → 勾選現有鍋具與食材 → 萬用公式自動換算 ＋ 視覺化時間軸出餐";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // =========================================================================
-    // 6. 事件綁定與初始化
+    // 8. 事件綁定與初始化
     // =========================================================================
     btnBackHome.addEventListener("click", goHome);
 
@@ -1145,6 +1707,7 @@
       state.selectedAppliances.clear();
       state.selectedIngredients.clear();
       renderFilterChips();
+      renderFormulaGenerator();
       renderRecipes();
     });
 
